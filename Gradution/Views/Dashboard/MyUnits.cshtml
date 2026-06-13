@@ -1,0 +1,409 @@
+﻿@model List<Gradution.Models.Unit>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUNYAN - Owner Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ========================================
+                   GLOBAL VARIABLES & CORE STYLES
+                   ======================================== */
+        :root {
+            --primary-blue: #0056b3;
+            --dark-blue: #2c3e50;
+            --accent-blue: #a4c8ff;
+            --light-bg: #f4f7f6;
+            --white: #ffffff;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --shadow-soft: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.12);
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: var(--light-bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* ========================================
+                   HEADER & NAVIGATION STYLES
+                   ======================================== */
+        header {
+            text-align: center;
+            padding: 15px 0;
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .top-icons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+            padding: 0 50px;
+            font-size: 14px;
+        }
+
+            .top-icons span {
+                cursor: pointer;
+                transition: var(--transition-smooth);
+                font-weight: 500;
+            }
+
+                .top-icons span:hover {
+                    color: var(--primary-blue);
+                }
+
+        .search-container {
+            margin-top: 15px;
+        }
+
+            .search-container input {
+                padding: 12px 25px;
+                width: 350px;
+                border: 1px solid #e2e8f0;
+                border-radius: 30px;
+                background-color: #f9f9f9;
+                transition: var(--transition-smooth);
+            }
+
+                .search-container input:focus {
+                    outline: none;
+                    width: 400px;
+                    background-color: var(--white);
+                    box-shadow: 0 0 0 4px rgba(0, 86, 179, 0.1);
+                    border-color: var(--primary-blue);
+                }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 15px;
+        }
+
+            .nav-links a {
+                text-decoration: none;
+                color: var(--text-muted);
+                font-size: 14px;
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                transition: var(--transition-smooth);
+                padding-bottom: 8px;
+            }
+
+                .nav-links a:hover, .nav-links a.active {
+                    color: var(--primary-blue);
+                    transform: translateY(-2px);
+                }
+
+        /* ========================================
+                   WELCOME BANNER (NEW ADDITION)
+                   ======================================== */
+        .welcome-section {
+            max-width: 1100px;
+            margin: 30px auto 0;
+            padding: 0 20px;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--primary-blue) 100%);
+            border-radius: 20px;
+            padding: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            box-shadow: var(--shadow-hover);
+            position: relative;
+            overflow: hidden;
+        }
+
+            .welcome-banner::after {
+                content: '';
+                position: absolute;
+                right: -30px;
+                top: -30px;
+                width: 150px;
+                height: 150px;
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 50%;
+            }
+
+        .welcome-text h2 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .welcome-text p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        /* ========================================
+                   STATISTICS & UNITS LAYOUT
+                   ======================================== */
+        .main-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .summary-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-box {
+            background-color: var(--white);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-smooth);
+        }
+
+            .stat-box:hover {
+                transform: translateY(-5px);
+                box-shadow: var(--shadow-hover);
+            }
+
+            .stat-box h4 {
+                margin: 0;
+                font-size: 12px;
+                text-transform: uppercase;
+                color: var(--text-muted);
+                letter-spacing: 1px;
+            }
+
+            .stat-box p {
+                font-size: 26px;
+                font-weight: 800;
+                margin: 15px 0;
+                color: var(--dark-blue);
+            }
+
+        .units-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            padding-bottom: 60px;
+        }
+
+        .unit-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-smooth);
+            border-top: 5px solid var(--accent-blue);
+        }
+
+            .unit-card:hover {
+                transform: translateY(-10px);
+                box-shadow: var(--shadow-hover);
+            }
+
+            .unit-card h3 {
+                margin-top: 0;
+                font-size: 20px;
+                color: var(--primary-blue);
+                margin-bottom: 20px;
+            }
+
+        .unit-info div {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .unit-info span {
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+
+        /* ========================================
+                   BUTTONS & STATUS
+                   ======================================== */
+        .view-details-btn {
+            background: #39210a;
+            color: var(--white);
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .view-details-btn:hover {
+                background: #34495e;
+                transform: scale(1.05);
+            }
+
+        .pay-btn {
+            background: linear-gradient(135deg, var(--accent-blue) 0%, #82b1ff 100%);
+            color: #004085;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 800;
+            width: 100%;
+            margin-top: 15px;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 10px rgba(164, 200, 255, 0.3);
+        }
+
+            .pay-btn:hover {
+                box-shadow: 0 6px 15px rgba(130, 177, 255, 0.5);
+                transform: translateY(-2px);
+            }
+
+        .active-status {
+            color: #27ae60 !important;
+        }
+
+        .logout-btn {
+            color: var(--dark-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+            .logout-btn:hover {
+                color: red;
+            }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="top-icons">
+            
+            <a asp-controller="Account"
+               asp-action="Logout"
+               class="logout-btn"
+               onclick="return confirm('Are you sure you want to log out?');">
+                <i class="fas fa-sign-out-alt"></i> Log out
+            </a>
+            
+        </div>
+
+        <h1 style="margin: 0; font-weight: 800; color: var(--dark-blue);">Owner Portal</h1>
+
+        
+
+        <nav class="nav-links">
+            <a asp-controller="Dashboard" asp-action="MyUnits" class="active">
+                <i class="fas fa-building"></i> My Units
+            </a>
+
+            <a asp-controller="Tickets" asp-action="Index">
+                <i class="fas fa-tools"></i> Maintenance
+            </a>
+            <a asp-controller="Invoices" asp-action="Index">
+                <i class="fas fa-file-invoice"></i> Invoices
+            </a>
+           
+
+
+            <a asp-controller="Tickets" asp-action="Create">
+                <i class="fas fa-ticket-alt"></i> Create Tickets
+            </a>
+            <a asp-controller="Payments" asp-action="Index">
+                <i class="fas fa-credit-card"></i> Payments
+            </a>
+           
+        </nav>
+    </header>
+
+    <div class="welcome-section">
+        <div class="welcome-banner">
+            <div class="welcome-text">
+                <h2>Welcome back! 👋</h2>
+                <p>Everything looks good with your units today.</p>
+            </div>
+            <div class="welcome-icon">
+                <i class="fas fa-user-shield" style="font-size: 60px; opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="summary-container">
+            <div class="stat-box">
+                <h4>Total Units</h4>
+                <p>@Model.Count</p>
+              
+            </div>
+            <div class="stat-box">
+                <h4>Next Payment</h4>
+
+                @if (ViewBag.NextPayment != null)
+                {
+                    <p style="color: var(--primary-blue);">
+                        @ViewBag.NextPayment.DueDate.ToString("dd MMM")
+                    </p>
+
+                    <small style="font-weight:700; color:var(--dark-blue);">
+                        @ViewBag.NextPayment.Amount EGP
+                    </small>
+                }
+                else
+                {
+                    <p style="color: var(--primary-blue); font-size:20px;">
+                        No Pending Payments
+                    </p>
+                }
+            </div>
+           
+        </div>
+
+        <div class="units-grid">
+            @foreach (var unit in Model)
+            {
+                <div class="unit-card">
+                    <h3>Unit @unit.Id</h3>
+
+                    <div class="unit-info">
+                        <div>
+                            <strong>Location:</strong>
+                            <span>@unit.Location</span>
+                        </div>
+
+                        <div>
+                            <strong>Status:</strong>
+                            <span>@unit.Status</span>
+                        </div>
+
+                        <div>
+                            <strong>Area:</strong>
+                            <span>@unit.Area sqm</span>
+                        </div>
+                    </div>
+
+                   
+                </div>
+            }
+        </div>
+    </div>
+
+</body>
+</html>

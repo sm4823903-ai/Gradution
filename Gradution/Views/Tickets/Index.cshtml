@@ -1,0 +1,269 @@
+﻿@model List<Gradution.Models.Ticket>
+
+@{
+    var role = Context.Session.GetString("UserRole")?.Trim();
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+    Layout = "_Layout";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+    <style >
+    :root {
+        --primary-blue: #0056b3;
+        --dark-blue: #2c3e50;
+        --light-bg: #f4f7f6;
+        --white: #ffffff;
+        --text-main: #333;
+        --text-muted: #666;
+        --shadow-soft: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    body {
+        background-color: var(--light-bg);
+    }
+
+    .page-header-box {
+        max-width: 1100px;
+        margin: 25px auto;
+        background: white;
+        padding: 35px 20px 25px;
+        text-align: center;
+        box-shadow: var(--shadow-soft);
+    }
+
+        .page-header-box h1 {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--dark-blue);
+            margin-bottom: 20px;
+        }
+
+    .nav-links {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        border-top: 1px solid #eee;
+        padding-top: 18px;
+        flex-wrap: wrap;
+    }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding-bottom: 6px;
+        }
+
+            .nav-links a.active {
+                color: var(--primary-blue);
+                border-bottom: 3px solid var(--primary-blue);
+            }
+
+    .container {
+        max-width: 1100px;
+        margin: 30px auto;
+        padding: 0 20px;
+    }
+
+    .table-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: var(--shadow-soft);
+        overflow: hidden;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        background: #f8fafc;
+        padding: 16px;
+        text-align: left;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        font-size: 14px;
+    }
+
+    td {
+        padding: 16px;
+        border-top: 1px solid #eee;
+        font-size: 15px;
+    }
+
+    .status {
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 130px;
+    height: 36px;
+    line-height: normal;
+    text-align: center;
+    white-space: nowrap;
+    overflow: visible;
+}
+
+    .open {
+        background: #ffe5e5;
+        color: red;
+    }
+
+    .progress {
+        background: #fff3cd;
+        color: #ff9800;
+    }
+
+    .done {
+        background: #d4edda;
+        color: green;
+    }
+
+    .btn {
+        background: #39210a;
+        color: white;
+        border: none;
+        padding: 9px 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        font-weight: 600;
+    }
+
+        .btn:hover {
+            background: #7C4917;
+            color: white;
+        }
+</style>
+
+<!-- HEADER -->
+<div class="page-header-box">
+    <h1>@(role == "Owner" ? "Owner Portal" : "Employee Dashboard")</h1>
+
+    <nav class="nav-links">
+        @if (role == "Owner")
+        {
+            <a asp-controller="Dashboard" asp-action="MyUnits"
+               class="@(currentController == "Dashboard" ? "active" : "")">
+                <i class="fas fa-building"></i> My Units
+            </a>
+
+            <a asp-controller="Tickets" asp-action="Index"
+               class="@(currentController == "Tickets" ? "active" : "")">
+                <i class="fas fa-tools"></i> Maintenance
+            </a>
+
+            <a asp-controller="Invoices" asp-action="Index"
+               class="@(currentController == "Invoices" ? "active" : "")">
+                <i class="fas fa-file-invoice"></i> Invoices
+            </a>
+
+            <a asp-controller="Tickets" asp-action="Create">
+                <i class="fas fa-ticket-alt"></i> Create Tickets
+            </a>
+
+            <a asp-controller="Payments" asp-action="Index"
+               class="@(currentController == "Payments" ? "active" : "")">
+                <i class="fas fa-credit-card"></i> Payments
+            </a>
+        }
+        else
+        {
+            <a asp-controller="Dashboard" asp-action="EmployeeDashboard">
+                <i class="fas fa-boxes"></i> Inventory
+            </a>
+
+            <a asp-controller="Tickets" asp-action="Index"
+               class="@(currentController == "Tickets" ? "active" : "")">
+                <i class="fas fa-tools"></i> Maintenance Tickets
+            </a>
+
+            <a asp-controller="Units" asp-action="Index">
+                <i class="fas fa-building"></i> Units
+            </a>
+
+            <a asp-controller="Sales" asp-action="Index">
+                <i class="fas fa-chart-line"></i> Sales
+            </a>
+
+            <a asp-controller="Invoices" asp-action="Index">
+                <i class="fas fa-file-invoice"></i> Invoices
+            </a>
+
+            <a asp-controller="Payments" asp-action="Index">
+                <i class="fas fa-credit-card"></i> Payments
+            </a>
+        }
+    </nav>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+    <div class="page-title">
+        <i class="fas fa-arrow-left" style="cursor:pointer;" onclick="history.back()"></i>
+
+    <h2>Maintenance Requests</h2>
+
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Problem</th>
+                    <th>Unit</th>
+                    <th>Status</th>
+                    @if (role == "Employee")
+                    {
+                        <th>Action</th>
+                    }
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var t in Model)
+                {
+                    <tr>
+                        <td>@t.Problem</td>
+                        <td>@t.Unit.Location</td>
+                        <td>
+                            @if (t.Status == "Open")
+                            {
+                                <span class="status open">Open</span>
+                            }
+                            else if (t.Status == "In Progress")
+                            {
+                                <span class="status progress">In Progress</span>
+                            }
+                            else
+                            {
+                                <span class="status done">Completed</span>
+                            }
+                        </td>
+
+                        @if (role == "Employee")
+                        {
+                            <td>
+                                <a asp-controller="Tickets"
+                                   asp-action="Edit"
+                                   asp-route-id="@t.Id"
+                                   class="btn">
+                                    Update Status
+                                </a>
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

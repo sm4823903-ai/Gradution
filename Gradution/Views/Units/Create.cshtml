@@ -1,0 +1,18 @@
+﻿@model Gradution.Models.Unit
+
+<form asp-action="Create" method="post">
+
+    <label>Location</label>
+    <input asp-for="Location" />
+
+    <label>Area</label>
+    <input asp-for="Area" />
+
+    <label>Status</label>
+    <input asp-for="Status" />
+
+    <label>OwnerId</label>
+    <input asp-for="OwnerId" />
+    <button type="submit">Save</button>
+
+</form>

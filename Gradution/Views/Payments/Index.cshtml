@@ -1,0 +1,254 @@
+﻿@model List<Gradution.Models.Payment>
+
+@{
+    Layout = "_Layout";
+    var role = Context.Session.GetString("UserRole");
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+    :root {
+        --primary-blue: #0056b3;
+        --dark-blue: #2c3e50;
+        --light-bg: #f4f7f6;
+        --white: #ffffff;
+        --text-muted: #666;
+        --shadow-soft: 0 4px 15px rgba(0,0,0,.06);
+    }
+
+    body {
+        background: var(--light-bg);
+    }
+
+    .page-header-box {
+        max-width: 1100px;
+        margin: 25px auto;
+        background: white;
+        padding: 35px 20px 25px;
+        text-align: center;
+        box-shadow: var(--shadow-soft);
+    }
+
+        .page-header-box h1 {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--dark-blue);
+            margin-bottom: 20px;
+        }
+
+    .nav-links {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        border-top: 1px solid #eee;
+        padding-top: 18px;
+        flex-wrap: wrap;
+    }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding-bottom: 6px;
+        }
+
+            .nav-links a.active {
+                color: var(--primary-blue);
+                border-bottom: 3px solid var(--primary-blue);
+            }
+
+    .container-box {
+        max-width: 1100px;
+        margin: 30px auto;
+        padding: 0 20px;
+    }
+
+    .table-card {
+        background: white;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: var(--shadow-soft);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        background: #f8fafc;
+        color: var(--text-muted);
+        font-size: 13px;
+        padding: 15px;
+        text-transform: uppercase;
+    }
+
+    td {
+        padding: 15px;
+        border-top: 1px solid #eee;
+    }
+
+    .badge {
+        padding: 8px 18px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 700;
+        min-width: 110px;
+        display: inline-block;
+        text-align: center;
+    }
+
+    .paid {
+        background: #dcfce7;
+        color: #0f7a2a;
+    }
+
+    .pending {
+        background: #fff3cd;
+        color: #d18a00;
+    }
+
+    .overdue {
+        background: #ffe5e5;
+        color: #d60000;
+    }
+
+    .btn-add {
+        background: #39210a;
+        color: white;
+        padding: 10px 15px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        margin-bottom: 15px;
+        display: inline-block;
+    }
+
+        .btn-add:hover {
+            background: #7c4917;
+        }
+
+    .empty {
+        text-align: center;
+        padding: 30px;
+        color: #777;
+    }
+</style>
+
+<!-- HEADER -->
+<div class="page-header-box">
+    <h1>@(role == "Owner" ? "Owner Portal" : "Employee Dashboard")</h1>
+
+    <nav class="nav-links">
+
+        @if (role == "Owner")
+        {
+            <a asp-controller="Dashboard" asp-action="MyUnits">
+                <i class="fas fa-building"></i> My Units
+            </a>
+
+            <a asp-controller="Tickets" asp-action="Index">
+                <i class="fas fa-tools"></i> Maintenance
+            </a>
+
+            <a asp-controller="Invoices" asp-action="Index">
+                <i class="fas fa-file-invoice"></i> Invoices
+            </a>
+
+            <a asp-controller="Tickets" asp-action="Create">
+                <i class="fas fa-ticket-alt"></i> Create Tickets
+            </a>
+
+            <a asp-controller="Payments" asp-action="Index" class="active">
+                <i class="fas fa-credit-card"></i> Payments
+            </a>
+        }
+        else
+        {
+            <a asp-controller="Dashboard" asp-action="EmployeeDashboard">
+                <i class="fas fa-boxes"></i> Inventory
+            </a>
+
+            <a asp-controller="Tickets" asp-action="Index">
+                <i class="fas fa-tools"></i> Maintenance Tickets
+            </a>
+
+            <a asp-controller="Units" asp-action="Index">
+                <i class="fas fa-building"></i> Units
+            </a>
+
+            <a asp-controller="Sales" asp-action="Index">
+                <i class="fas fa-chart-line"></i> Sales
+            </a>
+
+            <a asp-controller="Invoices" asp-action="Index">
+                <i class="fas fa-file-invoice"></i> Invoices
+            </a>
+
+            <a asp-controller="Payments" asp-action="Index" class="active">
+                <i class="fas fa-credit-card"></i> Payments
+            </a>
+        }
+    </nav>
+</div>
+
+<!-- CONTENT -->
+<div class="container-box">
+    <div class="page-title">
+        <i class="fas fa-arrow-left" style="cursor:pointer;" onclick="history.back()"></i>
+        <h2>Payments</h2>
+
+        @if (role == "Employee")
+        {
+            <a asp-controller="Payments" asp-action="Create" class="btn-add">
+                + Add Payment
+            </a>
+        }
+
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Amount</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                        <th>Unit</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var p in Model)
+                        {
+                            <tr>
+                                <td>@p.Amount EGP</td>
+
+                                <td>@p.DueDate.ToString("dd MMM yyyy")</td>
+
+                                <td>
+                                    <span class="badge @(p.Status == "Paid" ? "paid" : p.Status == "Pending" ? "pending" : "overdue")">
+                                        @p.Status
+                                    </span>
+                                </td>
+
+                                <td>@p.Unit?.Location</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4" class="empty">
+                                No payments available
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>

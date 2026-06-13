@@ -1,0 +1,135 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+:root {
+    --primary-gold: #c5a059;
+    --dark-brown: #39210a;
+    --soft-gold: #ead7aa;
+    --light-bg: #f7f3ec;
+    --white: #ffffff;
+    --text-main: #1f1f1f;
+    --text-muted: #6b5b45;
+    --shadow-soft: 0 4px 18px rgba(57, 33, 10, 0.12);
+}
+
+body {
+    background-color: var(--light-bg) !important;
+    color: var(--text-main);
+}
+
+.page-header-box,
+.header-box,
+header {
+    background: var(--white) !important;
+    box-shadow: var(--shadow-soft) !important;
+}
+
+    .page-header-box h1,
+    .header-box h1,
+    h1, h2, h3 {
+        color: var(--dark-brown) !important;
+    }
+
+.nav-links a {
+    color: var(--text-muted) !important;
+}
+
+    .nav-links a.active,
+    .nav-links a:hover {
+        color: var(--primary-gold) !important;
+        border-bottom-color: var(--primary-gold) !important;
+    }
+
+.welcome-banner {
+    background: linear-gradient(135deg, #39210a 0%, #8b6b35 100%) !important;
+}
+
+.stat-box,
+.card,
+.table-card,
+.card-row,
+.login-box {
+    background: var(--white) !important;
+    box-shadow: var(--shadow-soft) !important;
+}
+
+    .stat-box i,
+    .stat-box p,
+    .card h3 {
+        color: var(--dark-brown) !important;
+    }
+
+.btn,
+.btn-add,
+.action-btn,
+.submit-btn {
+    background: var(--dark-brown) !important;
+    color: white !important;
+    border: none !important;
+}
+
+    .btn:hover,
+    .btn-add:hover,
+    .action-btn:hover,
+    .submit-btn:hover {
+        background: var(--primary-gold) !important;
+        color: var(--dark-brown) !important;
+    }
+
+.status-progress,
+.pending {
+    background: #fff3cd !important;
+    color: #8b6b00 !important;
+}
+
+.status-completed,
+.paid,
+.done {
+    background: #e8f5e9 !important;
+    color: #2e7d32 !important;
+}
+
+.status-danger,
+.open,
+.overdue {
+    background: #fde2e2 !important;
+    color: #b42318 !important;
+}
+
+th {
+    background: #f3ead8 !important;
+    color: var(--dark-brown) !important;
+}
+
+td {
+    color: var(--text-main) !important;
+}
+.btn-add {
+    background: #39210a !important;
+    color: white !important;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    margin-bottom: 15px;
+    display: inline-block;
+}

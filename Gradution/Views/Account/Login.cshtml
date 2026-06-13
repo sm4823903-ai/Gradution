@@ -1,0 +1,575 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUNYAN Development</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #333;
+            background: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background-color: #c5a059;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            background: #39210a;
+            color: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 22px;
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: #111;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+            .nav a {
+                text-decoration: none;
+                color: #222;
+                font-weight: 600;
+                font-size: 16px;
+            }
+
+                .nav a:hover {
+                    color: #39210a;
+                }
+
+        .btn-login {
+            background: #39210a;
+            color: white !important;
+            padding: 10px 22px;
+            border-radius: 8px;
+        }
+
+        .hero {
+            height: 100vh;
+            background-image: url('/images/logo.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.35);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: 80px;
+        }
+
+        .btn-hero {
+            background: rgba(255,255,255,0.05);
+            color: #c5a059;
+            border: 2px solid #c5a059;
+            padding: 14px 40px;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: 0.3s;
+            letter-spacing: 1px;
+        }
+
+            .btn-hero:hover {
+                background: #c5a059;
+                color: #000;
+            }
+
+        .login-section {
+            padding: 100px 20px;
+            background: #fff;
+        }
+
+        .login-box {
+            max-width: 500px;
+            margin: auto;
+            background: #fff;
+            border-radius: 18px;
+            padding: 45px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.18);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #39210a, #3b82f6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+        }
+
+        .login-title {
+            font-size: 34px;
+            font-weight: 800;
+            color: #111;
+        }
+
+        .login-subtitle {
+            color: #777;
+            margin-top: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 8px;
+                font-weight: 600;
+                color: #333;
+            }
+
+            .form-group input {
+                width: 100%;
+                padding: 13px 15px;
+                border: 1px solid #d1d5db;
+                border-radius: 10px;
+                font-size: 16px;
+            }
+
+                .form-group input:focus {
+                    outline: none;
+                    border-color: #39210a;
+                    box-shadow: 0 0 0 3px rgba(197,160,89,0.25);
+                }
+
+        .btn-submit {
+            width: 100%;
+            background: #39210a;
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+            .btn-submit:hover {
+                background: #5f4022;
+            }
+
+        .message {
+            color: red;
+            text-align: center;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        .features {
+            padding: 80px 20px;
+            background: #f9fafb;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+            .section-header h2 {
+                color: #39210a;
+                font-size: 36px;
+                margin-bottom: 10px;
+            }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .feature-icon {
+            width: 55px;
+            height: 55px;
+            background: #5f4022;
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+
+        .showcase {
+            padding: 80px 20px;
+            background: #fff;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+            .gallery-item img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 20px;
+            color: white;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+        }
+
+        .about {
+            padding: 80px 20px;
+            background: #f9fafb;
+        }
+
+        .about-box {
+            background: white;
+            max-width: 900px;
+            margin: auto;
+            padding: 45px;
+            border-radius: 18px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            line-height: 1.8;
+        }
+
+        .footer {
+            background: #39210a;
+            color: white;
+            padding: 50px 20px 25px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 35px;
+        }
+
+        .footer a {
+            color: #ddd;
+            text-decoration: none;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #6b4a2b;
+            padding-top: 20px;
+            text-align: center;
+            color: #ccc;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <span class="logo-text">BUNYAN Development</span>
+                </div>
+
+                <nav class="nav">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#services">Services</a>
+                    <a href="#units">Units</a>
+                    <a href="#contact">Contact</a>
+                    <a href="#login" class="btn-login">Login</a>
+                </nav>
+
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <a href="#login" class="btn-hero">Explore More</a>
+        </div>
+    </section>
+
+    <section id="login" class="login-section">
+        <div class="login-box">
+
+            <div class="login-header">
+                <div class="login-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+
+                <h2 class="login-title">Login Portal</h2>
+                <p class="login-subtitle">Access your Smart Compound account</p>
+            </div>
+
+            <form asp-controller="Account" asp-action="Login" method="post">
+
+                <div class="form-group">
+                    <label>Email / Username</label>
+                    <input type="text" name="email" placeholder="Enter your email" required />
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="Enter your password" required />
+                </div>
+
+                <button type="submit" class="btn-submit">Login</button>
+
+            </form>
+
+            @if (ViewBag.Message != null)
+            {
+                <div class="message">@ViewBag.Message</div>
+            }
+
+        </div>
+    </section>
+
+    <section id="services" class="features">
+        <div class="container">
+
+            <div class="section-header">
+                <h2>Comprehensive Management Features</h2>
+                <p>Everything you need to manage your compound efficiently and effectively</p>
+            </div>
+
+            <div class="features-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Smart Unit Management</h3>
+                    <p>Manage residential units with real-time tracking, occupancy status, and digital documentation.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Maintenance Request System</h3>
+                    <p>Submit and track maintenance requests instantly with quick response workflows.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Marketing & Sales Tracking</h3>
+                    <p>Streamline sales operations with integrated tracking and reporting tools.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Analytics Dashboard</h3>
+                    <p>Powerful insights to help owners and employees make data-driven decisions.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="units" class="showcase">
+        <div class="container">
+
+            <div class="section-header">
+                <h2>Compound Gallery</h2>
+                <p>Explore our modern residential compound</p>
+            </div>
+
+            <div class="gallery-grid">
+
+                <div class="gallery-item">
+                    <img src="/images/Modern.jpg" alt="Compound exterior">
+                    <div class="gallery-overlay">
+                        <h4>Modern Architecture</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="/images/luxury.jpg" alt="Interior view">
+                    <div class="gallery-overlay">
+                        <h4>Luxury Interiors</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="/images/Premium.jpg" alt="Amenities">
+                    <div class="gallery-overlay">
+                        <h4>Premium Amenities</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="/images/Beautiful.jpg" alt="Outdoor spaces">
+                    <div class="gallery-overlay">
+                        <h4>Beautiful Spaces</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="/images/Amazing.jpg" alt="Outdoor spaces">
+                    <div class="gallery-overlay">
+                        <h4>Amazing Views</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="/images/Green.jpg" alt="Outdoor spaces">
+                    <div class="gallery-overlay">
+                        <h4>Green Living</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+
+            <div class="section-header">
+                <h2>About BUNYAN</h2>
+            </div>
+
+            <div class="about-box">
+                <p>
+                    BUNYAN is a digital management system designed to transform the way residential compounds are managed.
+                    Our platform integrates modern technology with simple design to provide a complete solution for owners,
+                    employees, and residents.
+                </p>
+
+                <p>
+                    By digitizing unit tracking, maintenance requests, invoices, payments, and analytics, we enable smoother
+                    operations and better living experiences.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer id="contact" class="footer">
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div>
+                    <h3>BUNYAN Development</h3>
+                    <p>Modern residential management made simple and efficient.</p>
+                </div>
+
+                <div>
+                    <h3>Quick Links</h3>
+                    <p><a href="#home">Home</a></p>
+                    <p><a href="#about">About</a></p>
+                    <p><a href="#services">Services</a></p>
+                    <p><a href="#units">Units</a></p>
+                </div>
+
+                <div>
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-envelope"></i> info@smartcompound.com</p>
+                    <p><i class="fas fa-phone"></i> +20 100 000 0000</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Cairo, Egypt</p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Smart Compound. All rights reserved.</p>
+            </div>
+
+        </div>
+    </footer>
+
+</body>
+</html>

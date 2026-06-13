@@ -1,0 +1,286 @@
+﻿@model List<Gradution.Models.Unit>
+
+@{
+    var role = Context.Session.GetString("UserRole");
+    Layout = "_Layout";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+    :root {
+        --primary-blue: #0056b3;
+        --dark-blue: #2c3e50;
+        --accent-blue: #a4c8ff;
+        --light-bg: #f4f7f6;
+        --white: #ffffff;
+        --text-main: #333333;
+        --text-muted: #666666;
+        --shadow-soft: 0 4px 15px rgba(0, 0, 0, 0.05);
+        --shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.12);
+        --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+        background-color: var(--light-bg);
+        color: var(--text-main);
+    }
+
+    header {
+        text-align: center;
+        padding: 15px 0;
+        background-color: var(--white);
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .top-icons {
+        display: flex;
+        justify-content: flex-end;
+        gap: 20px;
+        padding: 0 50px;
+        font-size: 14px;
+    }
+
+    .nav-links {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-top: 20px;
+        border-top: 1px solid #f0f0f0;
+        padding-top: 15px;
+        flex-wrap: wrap;
+    }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition-smooth);
+            padding-bottom: 8px;
+        }
+
+            .nav-links a:hover,
+            .nav-links a.active {
+                color: var(--primary-blue);
+                transform: translateY(-2px);
+            }
+
+            .nav-links a.active {
+                border-bottom: 3px solid var(--primary-blue);
+            }
+
+    .container {
+        max-width: 1100px;
+        margin: 30px auto;
+        padding: 0 20px;
+    }
+
+    .page-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 25px;
+        color: var(--dark-blue);
+    }
+
+    .controls-wrapper {
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .submit-btn {
+        background-color: #39210a;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 15px;
+        cursor: pointer;
+        transition: var(--transition-smooth);
+        box-shadow: var(--shadow-soft);
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .submit-btn:hover {
+            background-color: #7c4917;
+            transform: translateY(-2px);
+            color: white;
+        }
+
+    .table-container {
+        background: var(--white);
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: var(--shadow-soft);
+        margin-bottom: 20px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        background-color: #f8fafc;
+        padding: 15px;
+        text-align: center;
+        font-size: 13px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+    }
+
+    td {
+        padding: 15px;
+        border-top: 1px solid #eee;
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .action-icons a {
+        margin: 0 6px;
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 17px;
+    }
+
+    .action-icons .edit:hover {
+        color: var(--primary-blue);
+    }
+
+    .action-icons .delete {
+        color: #e74c3c;
+    }
+
+        .action-icons .delete:hover {
+            color: #c0392b;
+        }
+</style>
+
+<header>
+    <div class="top-icons">
+        @* <a asp-controller="Account" asp-action="Logout" style="text-decoration:none; color:#333;">
+            <i class="fas fa-sign-out-alt"></i> Log out
+        </a> *@
+        @* <span style="color: #f1c40f;"><i class="fas fa-bell"></i></span> *@
+    </div>
+
+    <h1 style="margin: 0; font-weight: 800; color: var(--dark-blue);">Employee Dashboard</h1>
+
+    <nav class="nav-links">
+        <a asp-controller="Dashboard" asp-action="EmployeeDashboard">
+            <i class="fas fa-boxes"></i> Inventory
+        </a>
+
+        <a asp-controller="Tickets" asp-action="Index">
+            <i class="fas fa-tools"></i> Maintenance Tickets
+        </a>
+
+        <a asp-controller="Units" asp-action="Index" class="active">
+            <i class="fas fa-building"></i> Units
+        </a>
+
+        <a asp-controller="Sales" asp-action="Index">
+            <i class="fas fa-chart-line"></i> Sales
+        </a>
+
+        <a asp-controller="Invoices" asp-action="Index">
+            <i class="fas fa-file-invoice"></i> Invoices
+        </a>
+
+        <a asp-controller="Payments" asp-action="Index">
+            <i class="fas fa-credit-card"></i> Payments
+        </a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="page-title">
+        <i class="fas fa-arrow-left" style="cursor: pointer;" onclick="history.back()"></i>
+        <h2>Units Management</h2>
+    </div>
+
+    @if (role == "Employee")
+    {
+        <div class="controls-wrapper">
+            <a asp-controller="Units" asp-action="Create" class="submit-btn">
+                + Add New Unit
+            </a>
+
+            @* <a asp-controller="Invoices" asp-action="Create" class="submit-btn">
+                + Add Invoice
+            </a *@>
+
+            @* <a asp-controller="Payments" asp-action="Create" class="submit-btn">
+                + Add Payment
+            </a> *@
+        </div>
+    }
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Unit ID</th>
+                    <th>Location</th>
+                    <th>Area</th>
+                    <th>Status</th>
+                    <th>Owner ID</th>
+
+                    @if (role == "Employee")
+                    {
+                        <th>Actions</th>
+                    }
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var unit in Model)
+                    {
+                        <tr>
+                            <td>@unit.Id</td>
+                            <td>@unit.Location</td>
+                            <td>@unit.Area sqm</td>
+                            <td>@unit.Status</td>
+                            <td>@unit.OwnerId</td>
+
+                            @if (role == "Employee")
+                            {
+                                <td class="action-icons">
+                                    <a asp-controller="Units" asp-action="Edit" asp-route-id="@unit.Id" class="edit">
+                                        <i class="far fa-edit"></i>
+                                    </a>
+
+                                    <a asp-controller="Units" asp-action="Delete" asp-route-id="@unit.Id" class="delete">
+                                        <i class="far fa-trash-alt"></i>
+                                    </a>
+                                </td>
+                            }
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6">No units found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>

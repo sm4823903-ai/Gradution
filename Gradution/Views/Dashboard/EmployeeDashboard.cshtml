@@ -1,0 +1,435 @@
+﻿
+  
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard - Inventory</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ========================================
+           GLOBAL VARIABLES & CORE STYLES
+           ======================================== */
+        :root {
+            --primary-blue: #0056b3;
+            --dark-blue: #2c3e50;
+            --accent-blue: #a4c8ff;
+            --light-bg: #f4f7f6;
+            --white: #ffffff;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --shadow-soft: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.12);
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: var(--light-bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* ========================================
+           HEADER & NAVIGATION STYLES
+           ======================================== */
+        header {
+            text-align: center;
+            padding: 15px 0;
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .top-icons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+            padding: 0 50px;
+            font-size: 14px;
+        }
+
+            .top-icons span {
+                cursor: pointer;
+                transition: var(--transition-smooth);
+                font-weight: 500;
+            }
+
+                .top-icons span:hover {
+                    color: var(--primary-blue);
+                }
+
+        .search-container {
+            margin-top: 15px;
+        }
+
+            .search-container input {
+                padding: 12px 25px;
+                width: 350px;
+                border: 1px solid #e2e8f0;
+                border-radius: 30px;
+                background-color: #f9f9f9;
+                transition: var(--transition-smooth);
+            }
+
+                .search-container input:focus {
+                    outline: none;
+                    width: 400px;
+                    background-color: var(--white);
+                    box-shadow: 0 0 0 4px rgba(0, 86, 179, 0.1);
+                    border-color: var(--primary-blue);
+                }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 15px;
+        }
+
+            .nav-links a {
+                text-decoration: none;
+                color: var(--text-muted);
+                font-size: 14px;
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                transition: var(--transition-smooth);
+                padding-bottom: 8px;
+            }
+
+                .nav-links a:hover, .nav-links a.active {
+                    color: var(--primary-blue);
+                    transform: translateY(-2px);
+                }
+
+                .nav-links a.active {
+                    border-bottom: 3px solid var(--primary-blue);
+                }
+
+        /* ========================================
+           WELCOME BANNER
+           ======================================== */
+        .welcome-section {
+            max-width: 1100px;
+            margin: 30px auto 0;
+            padding: 0 20px;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--primary-blue) 100%);
+            border-radius: 20px;
+            padding: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            box-shadow: var(--shadow-hover);
+            position: relative;
+            overflow: hidden;
+        }
+
+            .welcome-banner::after {
+                content: '';
+                position: absolute;
+                right: -30px;
+                top: -30px;
+                width: 150px;
+                height: 150px;
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 50%;
+            }
+
+        .welcome-text h2 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .welcome-text p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        /* ========================================
+                   STATISTICS & MAIN LAYOUT
+                   ======================================== */
+        .main-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .summary-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-box {
+            background-color: var(--white);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-smooth);
+        }
+
+            .stat-box:hover {
+                transform: translateY(-5px);
+                box-shadow: var(--shadow-hover);
+            }
+
+            .stat-box h4 {
+                margin: 0;
+                font-size: 12px;
+                text-transform: uppercase;
+                color: var(--text-muted);
+                letter-spacing: 1px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+                .stat-box h4 i {
+                    font-size: 18px;
+                    color: var(--primary-blue);
+                }
+
+            .stat-box p {
+                font-size: 26px;
+                font-weight: 800;
+                margin: 15px 0;
+                color: var(--dark-blue);
+            }
+
+        /* ========================================
+                   WIDE CARDS
+                   ======================================== */
+        .units-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            padding-bottom: 60px;
+        }
+
+        .card-row {
+            background-color: var(--white);
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-smooth);
+            border-left: 5px solid var(--accent-blue);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        card-row:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-row h3 {
+            margin: 0;
+            font-size: 16px;
+            color: var(--dark-blue);
+        }
+
+        .card-row-details {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+            .card-row-details span {
+                font-weight: 800;
+                color: var(--dark-blue);
+                font-size: 16px;
+            }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-progress {
+            background-color: #fef9c3;
+            color: #854d0e;
+        }
+
+        .status-completed {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .status-danger {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .stats-container {
+            display: flex;
+            gap: 20px;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .stat-box {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: left;
+        }
+
+            .stat-box h5 {
+                color: #666;
+                font-size: 14px;
+            }
+
+            .stat-box h2 {
+                font-size: 28px;
+                font-weight: bold;
+                color: #2c3e50;
+            }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="top-icons">
+            
+            <a asp-controller="Account"
+               asp-action="Logout"
+               class="logout-btn"
+               onclick="return confirm('Are you sure you want to log out?');">
+                <i class="fas fa-sign-out-alt"></i> Log out
+            </a>
+            
+        </div>
+
+        <h1 style="margin: 0; font-weight: 800; color: var(--dark-blue);">Employee Dashboard</h1>
+
+       
+
+        <nav class="nav-links">
+            <nav class="nav-links">
+
+                <a asp-controller="Dashboard" asp-action="EmployeeDashboard" class="active">
+                    <i class="fas fa-boxes"></i> Inventory
+                </a>
+                <a asp-controller="Dashboard" asp-action="PowerBI">
+                    <i class="fas fa-chart-bar"></i> Analytics
+                </a>
+                <a asp-controller="Tickets" asp-action="Index">
+                    <i class="fas fa-tools"></i> Maintenance Tickets
+                </a>
+                <a asp-controller="Invoices" asp-action="Index">
+                    <i class="fas fa-file-invoice"></i> Invoices 
+                </a>
+                <a asp-controller="Units" asp-action="Index">
+                    <i class="fas fa-building"></i> Units
+                </a>
+
+                <a asp-controller="Sales" asp-action="Index">
+                    <i class="fas fa-chart-line"></i> Sales
+                </a>
+                <a asp-controller="Payments" asp-action="Create">
+                    <i class="fas fa-credit-card"></i> Add Payment
+                </a>
+               
+
+            </nav>
+        </nav>
+    </header>
+
+    <div class="welcome-section">
+        <div class="welcome-banner">
+            <div class="welcome-text">
+                <h2>Welcome Back!</h2>
+                <p>Manage your compound operations efficiently from this Dashboard</p>
+            </div>
+            <div class="welcome-icon">
+                <i class="fas fa-tachometer-alt" style="font-size: 60px; opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-container">
+
+        <div class="summary-container">
+
+            <div class="stat-box">
+                <div>
+                    <i class="fas fa-warehouse"></i>
+                    <span>AVAILABLE UNITS</span>
+                </div>
+                <p>@ViewBag.AvailableUnits</p>
+            </div>
+
+            <div class="stat-box">
+                <div>
+                    <i class="fas fa-clock"></i>
+                    <span>PENDING TICKETS</span>
+                </div>
+                <p>@ViewBag.PendingTickets</p>
+            </div>
+
+            <div class="stat-box">
+                <div>
+                    <i class="fas fa-coins"></i>
+                    <span>COMPLETED SALES</span>
+                </div>
+                <p>@ViewBag.TotalSales</p>
+            </div>
+
+        </div>
+        <h3 style="color: var(--dark-blue); font-size: 20px; margin-bottom: 20px;">Recent maintenance Tickets</h3>
+
+        
+
+<div class="units-grid">
+    @foreach (var t in ViewBag.RecentTickets)
+    {
+        <div class="card-row">
+            <h3>@t.Unit.Location - @t.Problem</h3>
+
+            <div class="card-row-details">
+                <span>@t.Status</span>
+
+                @if (t.Status == "Open")
+                {
+                    <div class="status-badge status-danger">Open</div>
+                }
+                else if (t.Status == "In Progress")
+                {
+                    <div class="status-badge status-progress">In Progress</div>
+                }
+                else
+                {
+                    <div class="status-badge status-completed">Completed</div>
+                }
+            </div>
+        </div>
+    }
+</div>
+            </div>
+        </div>
+
+    
+
+</body>
+</html>

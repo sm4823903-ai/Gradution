@@ -1,0 +1,16 @@
+﻿@model Gradution.Models.Sale
+
+<h2>Add Sale</h2>
+
+<form asp-action="Create" method="post">
+
+    <label>Unit</label>
+    <select asp-for="UnitId" asp-items="ViewBag.Units" class="form-control">
+        <option value="">-- Select Unit --</option>
+    </select>
+
+    <label>Price</label>
+    <input asp-for="Price" class="form-control" />
+
+    <button type="submit" class="btn btn-success mt-3">Save</button>
+</form>

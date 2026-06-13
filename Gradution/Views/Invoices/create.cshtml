@@ -1,0 +1,20 @@
+﻿@model Gradution.Models.Invoice
+
+<h2>Add Invoice</h2>
+
+<form asp-action="Create" method="post">
+
+    <label>Amount</label>
+    <input asp-for="Amount" class="form-control" />
+
+    <label>Status</label>
+    <select asp-for="Status" class="form-control">
+        <option>Pending</option>
+        <option>Paid</option>
+    </select>
+
+    <label>Ticket</label>
+    <select asp-for="TicketId" asp-items="ViewBag.Tickets" class="form-control"></select>
+
+    <button type="submit" class="btn btn-success mt-3">Save</button>
+</form>
